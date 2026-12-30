@@ -1,0 +1,48 @@
+
+name: Career check-in
+
+on:
+  schedule:
+    - cron: '15 9 * * 5'
+    - cron: '15 9 1 * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Which check-in should be created?'
+        type: choice
+        default: setup
+        options: [setup, weekly, monthly, quarterly, annual-goals, annual-review]
+      as_of:
+        description: 'Optional date (YYYY-MM-DD); leave blank for today (UTC)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: career-impact-tracker
+  cancel-in-progress: false
+
+jobs:
+  check-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event.repository.private == true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Create check-in
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRACKER_ACTION: ${{ inputs.action || 'scheduled' }}
+          TRACKER_DATE: ${{ inputs.as_of || '' }}
+          TRACKER_CRON: ${{ github.event.schedule || '' }}
+          TRACKER_ASSIGNEE: ${{ vars.CAREER_TRACKER_ASSIGNEE }}
+        run: python3 tracker.py
