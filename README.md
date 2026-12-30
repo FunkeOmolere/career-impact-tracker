@@ -1,69 +1,314 @@
+
 # Career Impact Tracker
 
-**A practical GitHub automation for remembering what you accomplished at work.**
+### Set goals. Document impact. Own your growth.
 
-Created for professionals who want to set meaningful goals, capture contributions throughout the year and prepare for performance reviews with evidence rather than memory. Suitable for any profession, not just engineering or cybersecurity.
+An open-source career development automation created by **Funke Omolere** to help professionals document their achievements, track their growth and prepare for meaningful career conversations throughout the year.
+
+`GitHub Actions` | `Python` | `MIT License`
+
+---
+
+## Why I built this
+
+Every year, when performance review season comes around, many of us find ourselves trying to remember what we accomplished months ago.
+
+We search through emails, meeting notes, project trackers and old conversations, trying to piece together a year's worth of contributions.
+
+And often, some of our most meaningful work goes undocumented.
+
+Preparing for my own year-end reflection reminded me of how valuable it would be to have a consistent system for capturing professional impact throughout the year.
+
+So I created Career Impact Tracker.
+
+The idea is simple: spend a few minutes reflecting regularly, rather than trying to reconstruct an entire year in December.
+
+This tool is designed for professionals across all industries and career stages, not just those working in technology.
 
 ## What it does
 
-| When (UTC) | What happens |
-| --- | --- |
-| First day of January, 09:15 | Annual professional goals issue |
-| Every Friday, 09:15 | A short reflection prompt in your current month's issue |
-| First day of each month, 09:15 | New monthly log and a reflection prompt in the previous open log |
-| First day of January, April, July, October | Review issue for the previous quarter |
-| First day of December | Year-end performance review preparation issue |
+Career Impact Tracker uses GitHub Actions to automatically create structured career development check-ins throughout the year.
 
-The tracker runs every year. Scheduled GitHub Actions can be delayed; these times are intended schedules, not guaranteed delivery times. In the UK, 09:15 UTC is 09:15 GMT or 10:15 BST.
+| Frequency | What you receive |
+|---|---|
+| January | Annual goal-setting and professional development template |
+| Every Friday | Weekly achievement and impact reflection |
+| Monthly | Monthly impact log and reflection |
+| Quarterly | Career progress and goal review |
+| December | Year-end performance review preparation |
 
-## Get started in five minutes
+### Annual goal setting
 
-1. Create a **private** GitHub repository, e.g. `my-career-impact-tracker`. If copying a public template, choose Private when creating your copy. Do not fork a public repo for sensitive records.
-2. Upload the contents of this folder (not the enclosing folder) to the default branch, preserving `.github/workflows/career-check-in.yml`. You can also clone your new repository locally and copy the contents into it before committing and pushing. Confirm the hidden `.github` directory is included.
-3. In repository **Settings → General → Features**, make sure Issues is enabled. Make sure GitHub Actions is allowed in Settings → Actions; the workflow requests only read access to contents and write access to issues. Organisation policy may restrict it.
-4. For prompts to mention and assign you, create a repository variable in **Settings → Secrets and variables → Actions → Variables** named `CAREER_TRACKER_ASSIGNEE`, with your GitHub username (without `@`). This is optional. Check your notification preferences and subscribe to the monthly issues; notifications depend on your settings.
-5. Open the repository's **Actions → Career check-in → Run workflow**, select `setup` and run it. To prepare for January 2027 in advance, enter `2027-01-01` in the optional date field. You should see a goals issue and January impact log under Issues. On later runs leave the date blank. If the workflow button is absent, check Actions is enabled and the workflow is on the default branch.
+Define what you want to achieve, why it matters, how you will measure success and what support you need.
 
-No external AI service, personal access token, paid dependency or spreadsheet is needed. GitHub Actions usage is subject to your GitHub plan and quota.
+### Weekly reflection
 
-## How to use it
+Spend 5–10 minutes documenting:
 
-- **January:** edit your annual goals issue with 3–5 goals, measures, dates and support needed. Use goal IDs (G1–G5).
-- **Friday:** open the monthly log and reply to the new prompt. Spend 5–10 minutes recording outcomes, not a list of every task.
-- **Monthly:** reflect on the strongest outcomes, obstacles, feedback and next steps. Close the previous log when done. Keep the current log open to receive prompts.
-- **Quarterly:** review the last three months, update goals and take the review to a manager conversation. The January quarterly prompt covers the previous year's Q4; close it if it does not apply.
-- **December:** consolidate your strongest evidence into your self-reflection, promotion discussion or CV. Update the year-end issue until the year is actually over.
+- Contributions and achievements
+- Business or team impact
+- Evidence references
+- Feedback and recognition
+- Challenges and lessons learned
+- Progress towards your goals
+- Priorities for the following week
 
-### Example: turn work into an achievement statement
+### Monthly reflection
 
-**Activity:** Helped the team prepare for a certification assessment.
+Review your most meaningful contributions, identify areas for improvement and plan your next steps.
 
-**Impact statement (fictional):** Coordinated evidence owners and introduced a readiness checklist, reducing incomplete evidence submissions during the pilot from 12 to 3. Helped the team identify gaps before formal assessment. Evidence reference: approved internal tracker. Goal G1.
+### Quarterly career review
 
-Other contributions worth recording: improving a process, preventing a risk, resolving a blocker, mentoring a colleague, influencing a decision, delivering a project, learning and applying a new skill, or receiving constructive feedback. Use real, verified measures; qualitative outcomes count too.
+Assess your progress against annual goals and prepare for conversations with your manager, mentor or career sponsor.
 
-## Privacy and professional responsibility
+### Year-end review
 
-Private GitHub does not automatically mean your employer authorises it for company information. Record only information you are authorised to store in this repository. Never include work documents, confidential project names, employee or customer data, security findings, credentials, internal URLs or unpublished figures. Keep actual evidence in approved workplace systems. For restricted work, use an approved organisational environment instead, or keep only permitted non-confidential career reflections in your personal repository.
+Use your documented contributions to prepare your self-assessment, performance review, promotion discussions or CV updates.
 
-The automation refuses to write to a public repository, and scheduled jobs are disabled there. Keep your own repository private: making it public later could expose its existing issues and comments. A public template should contain only this code and fictional examples, never your personal logs.
+The automation provides the structure and reminders. You remain responsible for recording and reviewing your achievements.
 
-## Design and maintenance
+---
 
-The workflow uses GitHub's built-in token and runs a standard-library Python script. It creates one monthly issue rather than one issue per week. Duplicate runs reuse existing issue titles and weekly/month-end comment markers; leave the generated issue titles unchanged. Closed issues are not reopened. The `setup` action creates goals and a monthly log, while the other manual actions let you rerun a missed check-in. `quarterly` always reviews the quarter before the supplied date. `annual-review` uses the date's calendar year.
+## Getting started
 
-To change the scheduled time, edit the two cron expressions in `.github/workflows/career-check-in.yml` **and** their matching strings in `tracker.py` and tests. To stop reminders, disable the workflow from Actions. To customise the prompts, edit the files in `templates/`.
+You do not need to know Python or write any code to use the tracker.
 
-To run the offline tests locally from the project root:
+### 1. Create your own private tracker
 
-```bash
-python3 -m unittest discover -s tests -v
-```
+You will need a GitHub account.
 
-The tests use an in-memory GitHub substitute and never access your actual issues. A live setup run in a private repository is still required to confirm permissions and notifications.
+At the top of this repository:
 
-## Share this resource
+1. Click **Use this template**.
+2. Select **Create a new repository**.
+3. Give your repository a name, such as `my-career-tracker`.
+4. Set its visibility to **Private**.
+5. Click **Create repository from template**.
 
-Keep the distribution repository separate from your personal private repository. If publishing the code as an open-source project, select a licence appropriate for the project before making it public, and turn on the Template repository setting. Invite others to create their own private copy.
+**Do not record your personal career information in this public template.**
 
-GitHub documentation: [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [issue comments API](https://docs.github.com/en/rest/issues/comments).
+### 2. Enable Issues and Actions
+
+In your newly created private repository:
+
+- Go to **Settings → General → Features** and ensure Issues is enabled.
+- Open the **Actions** tab and enable workflows if prompted.
+- Ensure GitHub Actions is permitted by your repository settings.
+
+### 3. Configure personal reminders
+
+This step is optional but recommended.
+
+Navigate to:
+
+**Settings → Secrets and variables → Actions → Variables**
+
+Click **New repository variable** and enter:
+
+| Field | Value |
+|---|---|
+| Name | `CAREER_TRACKER_ASSIGNEE` |
+| Value | Your GitHub username, without the @ symbol |
+
+Save the variable.
+
+The automation will assign generated issues to you and mention you in reflection reminders.
+
+Notifications depend on your GitHub notification preferences.
+
+### 4. Run your first check-in
+
+Navigate to:
+
+**Actions → Career check-in → Run workflow**
+
+Select:
+
+| Field | Value |
+|---|---|
+| Branch | `main` |
+| Action | `setup` |
+| Optional date | Leave blank to start today |
+
+If preparing for a future year, you can enter its starting date using the YYYY-MM-DD format.
+
+Click **Run workflow**.
+
+Once the workflow completes successfully, open the **Issues** tab.
+
+Your annual career goals and current monthly impact log should now be available.
+
+### 5. Make it a habit
+
+Set aside 5–10 minutes every Friday to reflect on your week.
+
+Respond to the automated check-in in your monthly issue. You can also record achievements whenever they happen.
+
+You do not need to manually run the workflow every week. Scheduled automation handles the reminders.
+
+---
+
+## Documenting impact, not just activity
+
+A valuable career reflection explains the difference your work made.
+
+Here is a fictional example:
+
+**Activity:**
+
+Reviewed and improved a team's evidence collection process.
+
+**Impact:**
+
+Introduced a structured evidence checklist that reduced incomplete submissions during a pilot from 12 to 3, helping the team identify gaps ahead of an assessment.
+
+| Reflection | Example |
+|---|---|
+| Goal | Improve operational efficiency |
+| Contribution | Introduced a structured evidence checklist |
+| Impact | Reduced incomplete submissions during the pilot |
+| Evidence | Approved internal project records |
+| Learning | Clear ownership and expectations reduce rework |
+| Next step | Review opportunities to improve the wider process |
+
+Use genuine, verified outcomes. Not every contribution needs to have a numerical result.
+
+### Other achievements worth documenting
+
+- Delivering a successful project
+- Improving a process
+- Reducing risk
+- Solving a difficult problem
+- Influencing a business decision
+- Supporting or mentoring colleagues
+- Demonstrating leadership
+- Receiving positive or constructive feedback
+- Learning and applying a new skill
+- Overcoming a professional challenge
+- Taking on additional responsibilities
+
+Remember to capture the work that might otherwise go unnoticed.
+
+---
+
+## Automation schedule
+
+| Trigger | Scheduled time (UTC) |
+|---|---|
+| Weekly reflection | Friday, 09:15 |
+| Monthly check-in | First day of each month, 09:15 |
+| Quarterly review | 1 January, April, July and October |
+| Annual goal setting | 1 January |
+| Year-end review | 1 December |
+
+The tracker is reusable each year.
+
+Scheduled GitHub Actions may be delayed. Notification delivery also depends on your GitHub settings.
+
+## Manual check-ins
+
+You can manually trigger any of the following actions:
+
+| Action | Purpose |
+|---|---|
+| `setup` | Initialise annual goals and monthly log |
+| `weekly` | Generate a weekly reflection |
+| `monthly` | Start a monthly log and prompt reflection on the previous open month |
+| `quarterly` | Review the previous quarter |
+| `annual-goals` | Generate annual goal-setting template |
+| `annual-review` | Generate year-end review template |
+
+Leave the optional date blank for today's UTC date or provide a date to generate a specific period.
+
+Repeated runs are designed to avoid creating duplicate issues or duplicate reflection reminders. Keep the generated issue titles unchanged.
+
+Keep your current monthly issue open to receive weekly prompts.
+
+---
+
+## Privacy and responsible use
+
+Your professional information deserves appropriate protection.
+
+Career Impact Tracker is designed to operate in **private GitHub repositories**. The automation includes a safeguard to prevent writing career records to public repositories.
+
+However, a private repository is not automatically an employer-approved storage location.
+
+Never include:
+
+- Confidential company documents
+- Customer or employee information
+- Internal security findings
+- Passwords, API keys or credentials
+- Confidential business metrics
+- Internal project links
+- Private feedback about colleagues
+
+Keep supporting evidence within your organisation's approved systems and record only information you are authorised to store externally.
+
+Never change your personal tracker to public visibility.
+
+---
+
+## Technical overview
+
+- GitHub Actions for scheduled automation
+- Python standard library for workflow logic
+- GitHub Issues for structured career reflections
+- Markdown templates for goals and check-ins
+- GitHub's built-in authentication token
+- Duplicate prevention for repeated check-ins
+- Private repository safeguards
+- Automated offline functionality tests
+
+No external AI service, personal access token or paid software dependency is required.
+
+GitHub Actions usage remains subject to your account's plan and usage limits.
+
+### Customisation
+
+You can customise the reflection questions by editing the files in the `templates/` directory.
+
+To change the automation schedule, update the cron expressions in `.github/workflows/career-check-in.yml` and the corresponding schedule logic in `tracker.py` and its tests.
+
+You can also disable the workflow at any time from the Actions tab.
+
+### Testing
+
+Run the offline tests with:
+
+    python3 -m unittest discover -s tests -v
+
+These tests do not access your actual GitHub issues.
+
+Manual workflows for goal setting, weekly reflection, monthly rollover, quarterly review and year-end review have been successfully tested in a private repository. Scheduled execution requires separate confirmation.
+
+---
+
+## About the creator
+
+**Funke Omolere**
+
+Cybersecurity, Governance, Risk and Compliance, and AI Governance professional, mentor and community builder.
+
+I am passionate about making complex ideas practical, supporting professional development and creating resources that help people take ownership of their career journeys.
+
+Connect with me on [LinkedIn](https://www.linkedin.com/in/funkeomolere/).
+
+## Contributing
+
+Suggestions, feedback and improvements are welcome.
+
+If you find this resource useful, consider starring the repository and sharing it with someone who could benefit from it.
+
+Please do not include personal or confidential career information in public issues or contributions.
+
+## License
+
+This project is released under the MIT License.
+
+---
+
+**Your career is more than your job title. Take time to recognise, document and communicate the impact you make.**
+
+Created by Funke Omolere.
