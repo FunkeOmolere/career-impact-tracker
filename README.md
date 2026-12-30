@@ -1,4 +1,3 @@
-
 # Career Impact Tracker
 
 ### Set goals. Document impact. Own your growth.
@@ -66,6 +65,38 @@ Assess your progress against annual goals and prepare for conversations with you
 Use your documented contributions to prepare your self-assessment, performance review, promotion discussions or CV updates.
 
 The automation provides the structure and reminders. You remain responsible for recording and reviewing your achievements.
+
+---
+
+## See it in action
+
+From setting your annual goals to preparing for your performance review, Career Impact Tracker supports reflection throughout the year.
+
+### 1. Set your annual goals
+
+Define meaningful objectives, success measures, target dates and the support you need to achieve them.
+
+![Annual professional goals](./annual-goals.webp)
+
+### 2. Track your monthly impact
+
+Capture priorities, achievements, feedback, development opportunities and contributions that might otherwise go unnoticed.
+
+![Monthly career impact tracker](./monthly-impact.webp)
+
+### 3. Reflect every Friday
+
+Receive automated check-ins that encourage you to document your contributions, outcomes, lessons and evidence in just 5–10 minutes.
+
+![Automated weekly career check-in](./weekly-check-in.webp)
+
+### 4. Prepare for your performance review
+
+Bring together your documented achievements, measurable impact, personal reflections and priorities for future growth.
+
+![Year-end performance review preparation](./year-end-review.webp)
+
+*Screenshots are from a demonstration repository using sample check-ins.*
 
 ---
 
