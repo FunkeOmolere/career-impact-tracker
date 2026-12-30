@@ -1,10 +1,42 @@
+
 # Career Impact Tracker
 
 ### Set goals. Document impact. Own your growth.
 
-An open-source career development automation created by **Funke Omolere** to help professionals document their achievements, track their growth and prepare for meaningful career conversations throughout the year.
+A free, open-source career development resource created by **Funke Omolere** to help professionals document their achievements, track their growth and prepare for meaningful career conversations throughout the year.
 
-`GitHub Actions` | `Python` | `MIT License`
+Available in two editions: **GitHub Automation** and **Microsoft Excel**.
+
+`GitHub Actions` | `Python` | `Microsoft Excel` | `MIT License`
+
+---
+
+## Choose your edition
+
+Whether you prefer automated reminders or a familiar spreadsheet, Career Impact Tracker gives you a structured way to take ownership of your professional development.
+
+| Feature | GitHub edition | Excel edition |
+|---|---|---|
+| Annual goal setting | Automated template | Editable worksheet |
+| Weekly achievements | Automatic reminders | Achievement log |
+| Monthly reflection | Automated template | Monthly review worksheet |
+| Quarterly review | Automated template | Quarterly review worksheet |
+| Year-end performance review | Structured review | Structured review |
+| Technical skills required | No coding, but GitHub setup | None |
+| GitHub account required | Yes | No |
+| Cost of the tracker | Free | Free |
+
+### Download the Excel edition
+
+**[Download Career Impact Tracker 2027 (.xlsx)](./Career-Impact-Tracker-2027.xlsx?raw=true)**
+
+No GitHub account, coding or automation setup required. Open the workbook in Microsoft Excel, save your own private copy and start documenting your growth.
+
+### Get the GitHub edition
+
+**[Create your own private tracker](https://github.com/FunkeOmolere/career-impact-tracker/generate)**
+
+Create a private copy of this repository and follow the GitHub setup instructions below.
 
 ---
 
@@ -22,19 +54,19 @@ So I created Career Impact Tracker.
 
 The idea is simple: spend a few minutes reflecting regularly, rather than trying to reconstruct an entire year in December.
 
-This tool is designed for professionals across all industries and career stages, not just those working in technology.
+This resource is designed for professionals across all industries and career stages, not just those working in technology.
 
-## What it does
+---
 
-Career Impact Tracker uses GitHub Actions to automatically create structured career development check-ins throughout the year.
+## What it helps you do
 
-| Frequency | What you receive |
+| Frequency | Activity |
 |---|---|
-| January | Annual goal-setting and professional development template |
-| Every Friday | Weekly achievement and impact reflection |
-| Monthly | Monthly impact log and reflection |
-| Quarterly | Career progress and goal review |
-| December | Year-end performance review preparation |
+| January | Set annual professional and development goals |
+| Every Friday | Document achievements, impact and learning |
+| Monthly | Reflect on contributions and plan next steps |
+| Quarterly | Review career progress and adjust goals |
+| December | Prepare for performance reviews and career conversations |
 
 ### Annual goal setting
 
@@ -64,45 +96,89 @@ Assess your progress against annual goals and prepare for conversations with you
 
 Use your documented contributions to prepare your self-assessment, performance review, promotion discussions or CV updates.
 
-The automation provides the structure and reminders. You remain responsible for recording and reviewing your achievements.
+---
+
+## Excel edition
+
+The Excel edition is designed for professionals who prefer spreadsheets or do not use GitHub.
+
+### What's included
+
+| Worksheet | Purpose |
+|---|---|
+| Start Here | Instructions and automatic progress dashboard |
+| Goals | Professional goals, success measures, deadlines and progress |
+| Wins Log | Achievements, impact, feedback and learning |
+| Monthly Review | Monthly contributions and priorities |
+| Quarterly Review | Career progress, challenges and development |
+| Year End Review | Performance review preparation and self-reflection |
+
+The workbook includes:
+
+- Automatic achievement counts
+- Goal status dropdown menus
+- Achievement categories
+- 200 achievement entry rows
+- Twelve monthly reflection periods
+- Four quarterly reviews
+- Year-end preparation checklist
+- Guidance on responsible information handling
+
+### Getting started with Excel
+
+1. [Download the workbook](./Career-Impact-Tracker-2027.xlsx?raw=true).
+2. Open it in Microsoft Excel.
+3. Save your own copy in an approved private storage location.
+4. Read the Start Here worksheet.
+5. Define your professional goals.
+6. Update your Wins Log throughout the year.
+7. Complete your monthly, quarterly and annual reflections.
+
+The Excel edition calculates achievement totals automatically but does not send automated reminders.
+
+Consider setting a recurring Friday calendar reminder to build a consistent reflection habit.
+
+The workbook is provided free of charge. Any Microsoft Excel licensing requirements are separate.
 
 ---
 
-## See it in action
+## GitHub edition
 
-From setting your annual goals to preparing for your performance review, Career Impact Tracker supports reflection throughout the year.
+The GitHub edition uses GitHub Actions to automatically create structured career development check-ins throughout the year.
 
-### 1. Set your annual goals
+No programming knowledge is needed to configure or use the tracker.
+
+### See it in action
+
+#### 1. Set your annual goals
 
 Define meaningful objectives, success measures, target dates and the support you need to achieve them.
 
 ![Annual professional goals](./annual-goals.webp)
 
-### 2. Track your monthly impact
+#### 2. Track your monthly impact
 
 Capture priorities, achievements, feedback, development opportunities and contributions that might otherwise go unnoticed.
 
 ![Monthly career impact tracker](./monthly-impact.webp)
 
-### 3. Reflect every Friday
+#### 3. Reflect every Friday
 
-Receive automated check-ins that encourage you to document your contributions, outcomes, lessons and evidence in just 5–10 minutes.
+Receive automated check-ins that encourage you to document your contributions, outcomes, lessons and evidence.
 
 ![Automated weekly career check-in](./weekly-check-in.webp)
 
-### 4. Prepare for your performance review
+#### 4. Prepare for your performance review
 
 Bring together your documented achievements, measurable impact, personal reflections and priorities for future growth.
 
 ![Year-end performance review preparation](./year-end-review.webp)
 
-*Screenshots are from a demonstration repository using sample check-ins.*
+*Screenshots show demonstration check-ins, not personal career records.*
 
 ---
 
-## Getting started
-
-You do not need to know Python or write any code to use the tracker.
+## Getting started with GitHub
 
 ### 1. Create your own private tracker
 
@@ -114,7 +190,7 @@ At the top of this repository:
 2. Select **Create a new repository**.
 3. Give your repository a name, such as `my-career-tracker`.
 4. Set its visibility to **Private**.
-5. Click **Create repository from template**.
+5. Create your repository.
 
 **Do not record your personal career information in this public template.**
 
@@ -122,8 +198,8 @@ At the top of this repository:
 
 In your newly created private repository:
 
-- Go to **Settings → General → Features** and ensure Issues is enabled.
-- Open the **Actions** tab and enable workflows if prompted.
+- Go to Settings → General → Features and ensure Issues is enabled.
+- Open the Actions tab and enable workflows if prompted.
 - Ensure GitHub Actions is permitted by your repository settings.
 
 ### 3. Configure personal reminders
@@ -161,11 +237,11 @@ Select:
 | Action | `setup` |
 | Optional date | Leave blank to start today |
 
-If preparing for a future year, you can enter its starting date using the YYYY-MM-DD format.
+If preparing for a future year, enter its starting date using the YYYY-MM-DD format, for example `2027-01-01`.
 
 Click **Run workflow**.
 
-Once the workflow completes successfully, open the **Issues** tab.
+Once the workflow completes successfully, open the Issues tab.
 
 Your annual career goals and current monthly impact log should now be available.
 
@@ -222,7 +298,7 @@ Remember to capture the work that might otherwise go unnoticed.
 
 ---
 
-## Automation schedule
+## GitHub automation schedule
 
 | Trigger | Scheduled time (UTC) |
 |---|---|
@@ -232,13 +308,11 @@ Remember to capture the work that might otherwise go unnoticed.
 | Annual goal setting | 1 January |
 | Year-end review | 1 December |
 
-The tracker is reusable each year.
+The GitHub tracker is reusable each year.
 
 Scheduled GitHub Actions may be delayed. Notification delivery also depends on your GitHub settings.
 
-## Manual check-ins
-
-You can manually trigger any of the following actions:
+### Manual check-ins
 
 | Action | Purpose |
 |---|---|
@@ -261,9 +335,11 @@ Keep your current monthly issue open to receive weekly prompts.
 
 Your professional information deserves appropriate protection.
 
-Career Impact Tracker is designed to operate in **private GitHub repositories**. The automation includes a safeguard to prevent writing career records to public repositories.
+The GitHub edition is designed to operate in **private repositories** and includes a safeguard to prevent writing career records to public repositories.
 
-However, a private repository is not automatically an employer-approved storage location.
+The Excel edition should be stored in a private, approved location.
+
+However, neither a private GitHub repository nor a locally stored Excel workbook is automatically an employer-approved storage location.
 
 Never include:
 
@@ -275,20 +351,24 @@ Never include:
 - Internal project links
 - Private feedback about colleagues
 
-Keep supporting evidence within your organisation's approved systems and record only information you are authorised to store externally.
+Keep supporting evidence within your organisation's approved systems and record only information you are authorised to store.
 
-Never change your personal tracker to public visibility.
+Never change your personal GitHub tracker to public visibility or upload your completed Excel workbook to this public repository.
+
+This resource supports personal career development. It does not replace your organisation's formal performance management process.
 
 ---
 
 ## Technical overview
 
+### GitHub edition
+
 - GitHub Actions for scheduled automation
 - Python standard library for workflow logic
-- GitHub Issues for structured career reflections
-- Markdown templates for goals and check-ins
+- GitHub Issues for structured reflections
+- Markdown templates
 - GitHub's built-in authentication token
-- Duplicate prevention for repeated check-ins
+- Duplicate prevention
 - Private repository safeguards
 - Automated offline functionality tests
 
@@ -296,23 +376,37 @@ No external AI service, personal access token or paid software dependency is req
 
 GitHub Actions usage remains subject to your account's plan and usage limits.
 
+### Excel edition
+
+- Standard Excel workbook format (.xlsx)
+- Built-in formulas
+- Dropdown menus and data validation
+- Automatic achievement counts
+- No macros or external service integrations
+
 ### Customisation
 
-You can customise the reflection questions by editing the files in the `templates/` directory.
+For GitHub, customise the reflection questions by editing the files in the `templates/` directory.
 
 To change the automation schedule, update the cron expressions in `.github/workflows/career-check-in.yml` and the corresponding schedule logic in `tracker.py` and its tests.
 
-You can also disable the workflow at any time from the Actions tab.
+You can disable the workflow at any time from the Actions tab.
+
+For Excel, customise the worksheets to suit your professional goals. If extending the Wins Log beyond the provided rows, update the calculation ranges accordingly.
 
 ### Testing
 
-Run the offline tests with:
+Run the GitHub offline tests with:
 
     python3 -m unittest discover -s tests -v
 
 These tests do not access your actual GitHub issues.
 
-Manual workflows for goal setting, weekly reflection, monthly rollover, quarterly review and year-end review have been successfully tested in a private repository. Scheduled execution requires separate confirmation.
+Manual workflows for goal setting, weekly reflection, monthly rollover, quarterly review and year-end review have been successfully tested in a private repository.
+
+Scheduled execution requires separate confirmation.
+
+The Excel workbook's achievement counting formulas have been tested with sample entries. Testing in the Microsoft Excel desktop application is pending.
 
 ---
 
